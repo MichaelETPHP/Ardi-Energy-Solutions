@@ -1,75 +1,52 @@
-import { useState, useEffect, lazy, Suspense } from 'react'
-import { BrowserRouter as Router, Routes, Route } from 'react-router-dom'
-import TestingPage from './pages/TestingPage'
+import { useEffect } from 'react'
 import Navbar from './components/Navbar'
-import LoadingScreen from './components/LoadingScreen'
+import Footer from './components/Footer'
+import Hero from './sections/Hero'
+import About from './sections/About'
+import Services from './sections/Services'
+import Specialized from './sections/Specialized'
+import Products from './sections/Products'
+import Projects from './sections/Projects'
+import Certifications from './sections/Certifications'
+import Clients from './sections/Clients'
+import Team from './sections/Team'
+import Contact from './sections/Contact'
+import EvCornerPage from './pages/EvCornerPage'
+import { isEvPage } from './seo'
 
-const Hero = lazy(() => import('./sections/Hero'))
-const About = lazy(() => import('./sections/About'))
-const Services = lazy(() => import('./sections/Services'))
-const Products = lazy(() => import('./sections/Products'))
-const Projects = lazy(() => import('./sections/Projects'))
-const Certifications = lazy(() => import('./sections/Certifications'))
-const Partners = lazy(() => import('./sections/Partners'))
-const Team = lazy(() => import('./sections/Team'))
-
-const Contact = lazy(() => import('./sections/Contact'))
-const Footer = lazy(() => import('./components/Footer'))
-
-function App() {
-  const [loading, setLoading] = useState(true)
-  const [isScrolled, setIsScrolled] = useState(false)
-
+const App = ({ path }) => {
+  // In dev the section does not exist yet when the browser looks for the hash.
   useEffect(() => {
-    // Simulate loading time
-    const timer = setTimeout(() => {
-      setLoading(false)
-    }, 3000) // 3 seconds
-
-    return () => clearTimeout(timer)
+    const id = window.location.hash.slice(1)
+    if (id) document.getElementById(id)?.scrollIntoView()
   }, [])
-
-  useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 50)
-    }
-
-    window.addEventListener('scroll', handleScroll)
-    return () => window.removeEventListener('scroll', handleScroll)
-  }, [])
-
-  if (loading) {
-    return <LoadingScreen />
-  }
 
   return (
-    <Router>
-      <div className='min-h-screen bg-white'>
-        <Navbar isScrolled={isScrolled} />
-        <Suspense fallback={<div className='h-screen'></div>}>
-          <Routes>
-            <Route
-              path='/'
-              element={
-                <main>
-                  <Hero />
-                  <About />
-                  <Services />
-                  <Products />
-                  <Projects />
-                  <Certifications />
-                  <Partners />
-                  <Team />
-                  <Contact />
-                </main>
-              }
-            />
-            <Route path='/testing' element={<TestingPage />} />
-          </Routes>
-        </Suspense>
-        <Footer />
-      </div>
-    </Router>
+    <>
+      <a href='#main' className='skip-link'>
+        Skip to content
+      </a>
+      <Navbar path={path} />
+      <main id='main'>
+        {isEvPage(path) ? (
+          <EvCornerPage />
+        ) : (
+          <>
+            <Hero />
+            <About />
+            <Services />
+            <Specialized />
+            <Products />
+            <Projects />
+            <Certifications />
+            <Clients />
+            <Team />
+          </>
+        )}
+        <Contact />
+      </main>
+      <Footer />
+    </>
   )
 }
 

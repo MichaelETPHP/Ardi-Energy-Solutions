@@ -2,77 +2,201 @@
 @tailwind components;
 @tailwind utilities;
 
+:root {
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+}
+
 @layer base {
   html {
     scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
   }
 
   body {
-    font-family: 'Inter', system-ui, sans-serif;
-    line-height: 1.6;
-    color: #171717;
+    @apply bg-white font-sans text-neutral-700 antialiased;
   }
 
   h1,
   h2,
-  h3,
-  h4,
-  h5,
-  h6 {
-    font-family: 'Poppins', system-ui, sans-serif;
-    font-weight: 600;
+  h3 {
+    @apply font-bold text-neutral-900;
+    text-wrap: balance;
+  }
+
+  :focus-visible {
+    outline: 3px solid #dc2626;
+    outline-offset: 3px;
+  }
+
+  .on-dark :focus-visible {
+    outline-color: #fff;
+  }
+
+  :lang(am) {
+    font-family: 'Noto Sans Ethiopic', 'Archivo', sans-serif;
   }
 }
 
 @layer components {
-  .btn-primary {
-    @apply bg-red-600 hover:bg-red-700 text-white font-medium py-3 px-6 rounded-full transition-all duration-200 transform hover:scale-105 shadow-lg hover:shadow-xl;
+  .container-custom {
+    @apply mx-auto max-w-7xl px-5 sm:px-8;
   }
 
-  .btn-secondary {
-    @apply bg-white hover:bg-gray-50 text-red-600 font-medium py-3 px-6 rounded-full border-2 border-red-600 transition-all duration-200 transform hover:scale-105;
-  }
-
-  .section-padding {
+  .section {
     @apply py-16 md:py-24;
   }
 
-  .container-custom {
-    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+  .section-title {
+    @apply text-3xl leading-tight md:text-[2.75rem];
+    letter-spacing: -0.02em;
   }
 
-  .gradient-bg {
-    background: linear-gradient(135deg, #dc2626 0%, #991b1b 100%);
+  .section-lead {
+    @apply mt-4 max-w-2xl text-lg leading-relaxed text-neutral-600;
   }
 
-  .glass-effect {
-    @apply backdrop-blur-md bg-white/10 border border-white/20;
+  .btn {
+    @apply inline-flex min-h-[48px] items-center justify-center whitespace-nowrap rounded-lg px-6 font-semibold;
+    transition: transform 160ms var(--ease-out), background-color 160ms ease,
+      border-color 160ms ease;
+  }
+
+  .btn:active {
+    transform: scale(0.97);
+  }
+
+  .btn-red {
+    @apply bg-red-600 text-white;
+  }
+
+  .btn-white {
+    @apply bg-white text-neutral-900;
+  }
+
+  .btn-line {
+    @apply border border-neutral-300 text-neutral-900;
+  }
+
+  .btn-line-light {
+    @apply border border-white/50 text-white;
+  }
+
+  .text-link {
+    @apply font-semibold text-red-600 underline decoration-red-300 underline-offset-4;
+    transition: text-decoration-color 160ms ease;
+  }
+
+  .field {
+    @apply w-full rounded-lg border border-neutral-400 bg-white px-4 py-3 text-base text-neutral-900;
+  }
+
+  .skip-link {
+    @apply fixed left-4 top-0 z-[60] rounded-b-lg bg-neutral-900 px-4 py-3 font-semibold text-white;
+    transform: translateY(-110%);
+  }
+
+  .skip-link:focus {
+    transform: none;
   }
 }
 
-@layer utilities {
-  .text-gradient {
-    background: linear-gradient(135deg, #dc2626 0%, #991b1b 100%);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
+@media (hover: hover) and (pointer: fine) {
+  .btn-red:hover {
+    background-color: #991b1b;
   }
-  .text-shadow {
-    text-shadow: 0px 2px 4px rgba(0, 0, 0, 0.4);
+  .btn-white:hover {
+    background-color: #f5f5f5;
   }
-  .text-shadow-sm {
-    text-shadow: 0px 1px 3px rgba(0, 0, 0, 0.3);
+  .btn-line:hover {
+    border-color: #171717;
   }
-  .modal-backdrop {
-    @apply fixed inset-0 backdrop-blur-sm z-40;
-    background-color: rgba(0, 0, 0, 0.5);
+  .btn-line-light:hover {
+    border-color: #fff;
+  }
+  .text-link:hover {
+    text-decoration-color: currentColor;
   }
 }
 
-.language-selector select {
-  background-color: #404040; /* gray-700 */
-  color: white;
-  padding: 8px 12px;
-  border-radius: 8px;
-  border: 1px solid #525252; /* gray-600 */
+/* Hero: every slide stays in the page; only opacity changes. */
+.slide {
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 700ms var(--ease-in-out), visibility 0s 700ms;
+}
+.slide[data-active='true'] {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 700ms var(--ease-in-out), visibility 0s;
+}
+.slide-copy {
+  transform: translateY(12px);
+  transition: transform 700ms var(--ease-out);
+}
+.slide[data-active='true'] .slide-copy {
+  transform: none;
+}
+
+/* Accordion: content stays in the page for search engines. */
+.fold {
+  display: grid;
+  grid-template-rows: 0fr;
+  visibility: hidden;
+  transition: grid-template-rows 180ms var(--ease-out), visibility 0s 180ms;
+}
+.fold[data-open='true'] {
+  grid-template-rows: 1fr;
+  visibility: visible;
+  transition: grid-template-rows 260ms var(--ease-out), visibility 0s;
+}
+.fold > div {
+  overflow: hidden;
+}
+
+.menu {
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-8px);
+  transition: opacity 140ms ease, transform 140ms var(--ease-out),
+    visibility 0s 140ms;
+}
+.menu[data-open='true'] {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition: opacity 200ms ease, transform 200ms var(--ease-out), visibility 0s;
+}
+
+dialog.lightbox[open] {
+  animation: lightbox-in 200ms var(--ease-out);
+}
+dialog.lightbox::backdrop {
+  background: rgb(0 0 0 / 0.8);
+}
+@keyframes lightbox-in {
+  from {
+    opacity: 0;
+    transform: scale(0.97);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .slide-copy,
+  .menu {
+    transform: none;
+  }
+  .btn:active {
+    transform: none;
+  }
+  .fold,
+  .fold[data-open='true'] {
+    transition: none;
+  }
+  dialog.lightbox[open] {
+    animation: none;
+  }
 }

@@ -141,3 +141,24 @@ This project is proprietary to Ardi Energy Solutions.
 ---
 
 **Built with ❤️ for the electrical engineering industry**
+
+
+## Client files
+
+Add a file with the exact name and rebuild. The site picks it up without code changes.
+
+| File | Where it appears |
+| --- | --- |
+| `src/assets/ev-corner/logo.png` (or svg, webp, jpg) | Hero slide, EV Corner card and page |
+| `src/assets/ev-corner/posts/*.jpg` | "From EV Corner" gallery on `/ev-corner/` |
+| `src/assets/video/power-factor.mp4` | Power factor correction card |
+| `src/assets/teams/abdu.jpg`, `endalk.jpg` | Our team |
+| `src/assets/clients/yiha.png`, `getu.png` | Trusted clients |
+
+Text lives in `src/content.js`. Search titles and structured data live in `src/seo.js`.
+
+## Deployment
+
+1. Copy `.env.example` to `.env` and set `VITE_SITE_URL` and `VITE_API_URL`.
+2. Copy `backend/env.example` to `backend/.env` and set the email values and `CORS_ORIGIN`.
+3. Run `npm run build` and upload `dist/`.

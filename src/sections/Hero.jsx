@@ -1,154 +1,155 @@
-import { useState, useEffect } from 'react'
-import { motion, AnimatePresence } from 'framer-motion'
-import { HiChevronLeft, HiChevronRight } from 'react-icons/hi'
-import heroImage1 from '../assets/sliding1.jpg'
-import heroImage2 from '../assets/sliding2.jpg'
+import { useEffect, useRef, useState } from 'react'
+import { HiChevronLeft, HiChevronRight, HiPause, HiPlay } from 'react-icons/hi2'
+import EvLogo from '../components/EvLogo'
+import pfcImage from '../assets/sliding1.jpg'
+import meterImage from '../assets/sliding2.jpg'
 
 const slides = [
   {
-    image: heroImage1,
-    title: 'Welcome to Ardi Energy Solutions',
-    subtitle:
-      'Your trusted partner in creating innovative and sustainable energy solutions for a brighter future.',
+    image: pfcImage,
+    title: 'Reliable power for Ethiopian industry',
+    text: 'Ardi Energy Solutions builds, supplies and maintains MV and LV electrical systems from Addis Ababa.',
+    cta: { href: '#services', label: 'Our services' },
+    bg: '#c21215',
   },
   {
-    image: heroImage2,
-    title: 'Advanced Power Solutions',
-    subtitle:
-      'Leading the industry with cutting-edge reactive power compensation and energy management technologies.',
+    image: meterImage,
+    title: 'Metering and power factor correction',
+    text: 'We supply and install the equipment that measures your power and helps you waste less of it.',
+    cta: { href: '#specialized', label: 'Specialized services' },
+    bg: '#a01417',
+  },
+  {
+    ev: true,
+    title: 'EV charging for homes and businesses',
+    text: 'Load assessment, charger installation and maintenance for homes, offices and commercial sites.',
+    cta: { href: '/ev-corner/', label: 'Visit EV Corner' },
+    bg: '#171717',
   },
 ]
 
 const Hero = () => {
-  const [currentSlide, setCurrentSlide] = useState(0)
-
-  const nextSlide = () => {
-    setCurrentSlide((prev) => (prev === slides.length - 1 ? 0 : prev + 1))
-  }
-
-  const prevSlide = () => {
-    setCurrentSlide((prev) => (prev === 0 ? slides.length - 1 : prev - 1))
-  }
-
-  const goToSlide = (index) => {
-    setCurrentSlide(index)
-  }
+  const [current, setCurrent] = useState(0)
+  const [playing, setPlaying] = useState(true)
+  const [held, setHeld] = useState(false)
+  const touchX = useRef(null)
 
   useEffect(() => {
-    const timer = setInterval(() => {
-      setCurrentSlide((prev) => (prev === slides.length - 1 ? 0 : prev + 1))
-    }, 5000) // Change slide every 5 seconds
-
-    return () => clearInterval(timer)
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      setPlaying(false)
+    }
   }, [])
 
+  useEffect(() => {
+    if (!playing || held) return
+    const timer = setTimeout(
+      () => setCurrent((c) => (c + 1) % slides.length),
+      6000
+    )
+    return () => clearTimeout(timer)
+  }, [current, playing, held])
+
+  const go = (step) =>
+    setCurrent((c) => (c + step + slides.length) % slides.length)
+
+  const onTouchEnd = (e) => {
+    const moved = e.changedTouches[0].clientX - touchX.current
+    if (Math.abs(moved) > 48) go(moved < 0 ? 1 : -1)
+  }
+
+  const control =
+    'btn h-12 w-12 border border-white/40 bg-black/20 p-0 text-white hover:border-white'
+
   return (
-    <section id='home' className='relative h-screen overflow-hidden'>
-      <AnimatePresence mode='wait'>
-        <motion.div
-          key={currentSlide}
-          initial={{ opacity: 0, scale: 1.05 }}
-          animate={{ 
-            opacity: 1, 
-            scale: [1, 1.15],
-          }}
-          exit={{ opacity: 0, scale: 1.1 }}
-          transition={{ 
-            opacity: { duration: 1 },
-            scale: { 
-              duration: 20, 
-              repeat: Infinity, 
-              repeatType: 'reverse',
-              ease: 'easeInOut',
-              times: [0, 1]
-            }
-          }}
-          className='absolute inset-0 bg-cover bg-center'
-          style={{ backgroundImage: `url(${slides[currentSlide].image})` }}
-        />
-      </AnimatePresence>
+    <section
+      id='home'
+      aria-roledescription='carousel'
+      aria-label='Highlights'
+      className='on-dark relative h-[calc(100svh-5rem)] max-h-[760px] min-h-[600px] overflow-hidden bg-neutral-900'
+      onMouseEnter={() => setHeld(true)}
+      onMouseLeave={() => setHeld(false)}
+      onFocus={() => setHeld(true)}
+      onBlur={() => setHeld(false)}
+      onTouchStart={(e) => (touchX.current = e.touches[0].clientX)}
+      onTouchEnd={onTouchEnd}
+    >
+      {slides.map((slide, i) => {
+        const Title = i === 0 ? 'h1' : 'h2'
+        return (
+          <div
+            key={slide.title}
+            data-active={i === current}
+            className='slide absolute inset-0'
+            style={{ backgroundColor: slide.bg }}
+          >
+            {slide.image && (
+              <div className='absolute inset-x-0 bottom-0 h-[52%] lg:inset-y-0 lg:left-auto lg:h-full lg:w-[58%]'>
+                <img
+                  src={slide.image}
+                  alt=''
+                  fetchpriority={i === 0 ? 'high' : 'low'}
+                  className='h-full w-full object-cover object-[60%_20%]'
+                />
+                <div
+                  className='absolute inset-x-0 top-0 h-1/4 lg:inset-y-0 lg:left-0 lg:right-auto lg:hidden'
+                  style={{
+                    background: `linear-gradient(to bottom, ${slide.bg}, transparent)`,
+                  }}
+                />
+                <div
+                  className='absolute inset-y-0 left-0 hidden w-1/4 lg:block'
+                  style={{
+                    background: `linear-gradient(to right, ${slide.bg}, transparent)`,
+                  }}
+                />
+              </div>
+            )}
+            {slide.ev && (
+              <div className='absolute inset-x-0 bottom-28 flex justify-center lg:inset-y-0 lg:left-auto lg:right-0 lg:w-1/2 lg:items-center'>
+                <EvLogo light className='text-6xl xl:text-8xl' />
+              </div>
+            )}
+            <div className='container-custom relative flex h-full items-start pt-10 lg:items-center lg:pb-16 lg:pt-0'>
+              <div className='slide-copy lg:w-[46%]'>
+                <Title className='text-[2.1rem] leading-[1.1] tracking-tight text-white sm:text-5xl xl:text-6xl'>
+                  {slide.title}
+                </Title>
+                <p className='mt-4 max-w-md text-lg leading-relaxed text-white/90'>
+                  {slide.text}
+                </p>
+                <div className='mt-7 flex flex-wrap gap-3'>
+                  <a href={slide.cta.href} className='btn btn-white'>
+                    {slide.cta.label}
+                  </a>
+                  <a href='#contact' className='btn btn-line-light'>
+                    Contact us
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        )
+      })}
 
-      <div className='absolute inset-0 bg-black opacity-40'></div>
-
-      <div className='container-custom relative z-10 flex flex-col items-center justify-center h-full text-center text-white'>
-        <motion.div
-          key={currentSlide}
-          initial={{ opacity: 0, y: 50 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.5 }}
-          className='bg-black/20 backdrop-blur-md rounded-2xl p-8 md:p-12 shadow-2xl border border-white/20'
-        >
-          <h1 className='text-4xl md:text-5xl lg:text-6xl font-bold mb-6 leading-tight text-shadow'>
-            {slides[currentSlide].title}
-          </h1>
-          <p className='text-lg md:text-xl mb-8 max-w-2xl mx-auto text-shadow-sm'>
-            {slides[currentSlide].subtitle}
+      <div className='absolute inset-x-0 bottom-5 z-10'>
+        <div className='container-custom flex items-center gap-2'>
+          <button type='button' className={control} onClick={() => go(-1)} aria-label='Previous slide'>
+            <HiChevronLeft className='h-5 w-5' />
+          </button>
+          <button type='button' className={control} onClick={() => go(1)} aria-label='Next slide'>
+            <HiChevronRight className='h-5 w-5' />
+          </button>
+          <button
+            type='button'
+            className={control}
+            onClick={() => setPlaying(!playing)}
+            aria-label={playing ? 'Pause slides' : 'Play slides'}
+          >
+            {playing ? <HiPause className='h-5 w-5' /> : <HiPlay className='h-5 w-5' />}
+          </button>
+          <p className='ml-2 font-medium tabular-nums text-white'>
+            {current + 1} / {slides.length}
           </p>
-          <div className='flex gap-4 justify-center'>
-            <motion.button
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.95 }}
-              className='bg-red-600 text-white font-medium py-3 px-6 rounded-full shadow-lg'
-            >
-              Our Services
-            </motion.button>
-            <motion.button
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.95 }}
-              className='bg-white/20 text-white font-medium py-3 px-6 rounded-full border border-white/30'
-            >
-              Contact Us
-            </motion.button>
-          </div>
-        </motion.div>
-      </div>
-
-      {/* Elementor-style Slide Indicators */}
-      <div className='absolute bottom-8 left-1/2 transform -translate-x-1/2 z-20'>
-        <div className='flex items-center space-x-6'>
-          {/* Previous Button */}
-          <motion.button
-            whileHover={{ scale: 1.1 }}
-            whileTap={{ scale: 0.9 }}
-            onClick={prevSlide}
-            className='w-12 h-12 rounded-full bg-white/20 backdrop-blur-sm border border-white/30 flex items-center justify-center text-white hover:bg-white/30 transition-all duration-300 group'
-          >
-            <HiChevronLeft className='w-6 h-6 group-hover:text-red-500 transition-colors' />
-          </motion.button>
-
-          {/* Slide Dots */}
-          <div className='flex space-x-3'>
-            {slides.map((_, index) => (
-              <motion.button
-                key={index}
-                whileHover={{ scale: 1.2 }}
-                whileTap={{ scale: 0.8 }}
-                onClick={() => goToSlide(index)}
-                className={`w-3 h-3 rounded-full transition-all duration-300 ${
-                  currentSlide === index
-                    ? 'bg-white scale-125 shadow-lg'
-                    : 'bg-white/50 hover:bg-white/70'
-                }`}
-              />
-            ))}
-          </div>
-
-          {/* Next Button */}
-          <motion.button
-            whileHover={{ scale: 1.1 }}
-            whileTap={{ scale: 0.9 }}
-            onClick={nextSlide}
-            className='w-12 h-12 rounded-full bg-white/20 backdrop-blur-sm border border-white/30 flex items-center justify-center text-white hover:bg-white/30 transition-all duration-300 group'
-          >
-            <HiChevronRight className='w-6 h-6 group-hover:text-red-500 transition-colors' />
-          </motion.button>
-        </div>
-      </div>
-
-      {/* Slide Counter */}
-      <div className='absolute bottom-8 right-8 z-20'>
-        <div className='bg-black/30 backdrop-blur-sm rounded-full px-4 py-2 text-white text-sm font-medium border border-white/20'>
-          {currentSlide + 1} / {slides.length}
         </div>
       </div>
     </section>

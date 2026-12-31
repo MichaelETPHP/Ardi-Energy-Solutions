@@ -1,15 +1,23 @@
 const nodemailer = require('nodemailer')
 
-// Create transporter with cPanel email credentials
+// Credentials come from backend/.env only (see env.example)
+const port = parseInt(process.env.EMAIL_PORT) || 465
 const transporter = nodemailer.createTransport({
-  host: process.env.EMAIL_HOST || 'mail.ardienergysolutions.com',
-  port: parseInt(process.env.EMAIL_PORT) || 465,
-  secure: true, // true for 465, false for other ports
+  host: process.env.EMAIL_HOST,
+  port,
+  secure: port === 465, // other ports upgrade with STARTTLS
   auth: {
-    user: process.env.EMAIL_USER || 'contact@ardienergysolutions.com',
-    pass: process.env.EMAIL_PASS || 'j8F,@!ajbDg~S~%d',
+    user: process.env.EMAIL_USER,
+    pass: process.env.EMAIL_PASS,
   },
 })
+
+const escapeHtml = (value) =>
+  String(value)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
 
 // Verify transporter connection
 transporter.verify(function (error, success) {
@@ -23,11 +31,15 @@ transporter.verify(function (error, success) {
 
 const sendContactEmail = async (contactData) => {
   try {
-    const { fullName, email, phone } = contactData
+    const fullName = escapeHtml(contactData.fullName)
+    const email = escapeHtml(contactData.email)
+    const phone = escapeHtml(contactData.phone)
+    const message = escapeHtml(contactData.message || '')
 
     const mailOptions = {
-      from: 'contact@ardienergysolutions.com',
-      to: 'contact@ardienergysolutions.com',
+      from: process.env.EMAIL_USER,
+      to: process.env.EMAIL_TO || process.env.EMAIL_USER,
+      replyTo: contactData.email,
       subject: 'New Contact Form Submission - Ardi Energy Solutions',
       html: `
         <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;">
@@ -51,6 +63,11 @@ const sendContactEmail = async (contactData) => {
             <div style="margin-bottom: 15px;">
               <strong style="color: #374151;">Phone Number:</strong>
               <span style="color: #6b7280;">${phone}</span>
+            </div>
+
+            <div style="margin-bottom: 15px;">
+              <strong style="color: #374151;">Message:</strong>
+              <span style="color: #6b7280; white-space: pre-wrap;">${message}</span>
             </div>
           </div>
           

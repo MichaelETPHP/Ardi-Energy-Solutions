@@ -19,6 +19,7 @@ router.post(
       .trim()
       .isLength({ min: 10 })
       .withMessage('Phone number must be at least 10 characters long'),
+    body('message').optional().isString().trim().isLength({ max: 3000 }),
   ],
   async (req, res) => {
     try {
@@ -31,18 +32,16 @@ router.post(
         })
       }
 
-      const { fullName, email, phone } = req.body
+      const { fullName, email, phone, message } = req.body
 
-      // Try to send email notification, but don't fail the request if email fails
+      // Nothing else stores the enquiry, so a failed email is a failed request
       try {
-        await sendContactEmail({ fullName, email, phone })
-        console.log('Email sent successfully')
+        await sendContactEmail({ fullName, email, phone, message })
       } catch (emailError) {
-        console.error(
-          'Email sending failed, but contact form will still be processed:',
-          emailError.message
-        )
-        // Continue with the request even if email fails
+        return res.status(502).json({
+          success: false,
+          message: 'Your message could not be sent. Please call us instead.',
+        })
       }
 
       res.status(200).json({
