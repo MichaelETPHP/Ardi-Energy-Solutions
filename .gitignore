@@ -2,3 +2,5 @@ node_modules
 .ssr
 .env
 .env.local
+src/assets/mt4setup.exe
+ardi-energy-build-2026-03-02.zip

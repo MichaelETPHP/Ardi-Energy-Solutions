@@ -1,5 +1,6 @@
 import { useEffect } from 'react'
 import Navbar from './components/Navbar'
+import ActionBar from './components/ActionBar'
 import Footer from './components/Footer'
 import Hero from './sections/Hero'
 import About from './sections/About'
@@ -43,9 +44,10 @@ const App = ({ path }) => {
             <Team />
           </>
         )}
-        <Contact />
+        <Contact ev={isEvPage(path)} />
       </main>
       <Footer />
+      <ActionBar />
     </>
   )
 }

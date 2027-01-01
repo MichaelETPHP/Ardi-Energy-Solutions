@@ -1,19 +1,35 @@
 import { useEffect, useState } from 'react'
+import { FaPhoneAlt, FaTelegramPlane } from 'react-icons/fa'
 import { HiBars3, HiXMark } from 'react-icons/hi2'
 import logo from '../assets/brand/ardi-logo.webp'
 import { company, nav } from '../content'
 import { isEvPage } from '../seo'
 
+const quickLinks = [
+  { href: company.telegram, label: 'Telegram', icon: FaTelegramPlane, external: true },
+  { href: company.mobile.href, label: `Call ${company.mobile.label}`, icon: FaPhoneAlt },
+]
+
 const Navbar = ({ path }) => {
   const [open, setOpen] = useState(false)
-  const [active, setActive] = useState(isEvPage(path) ? '/ev-corner/' : '')
+  const [scrolled, setScrolled] = useState(false)
+  const [active, setActive] = useState(isEvPage(path) ? '/ev-corner/' : '/')
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 50)
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [])
 
   useEffect(() => {
     if (isEvPage(path)) return
     const seen = new IntersectionObserver(
       (entries) =>
         entries.forEach((e) => {
-          if (e.isIntersecting) setActive(`/#${e.target.id}`)
+          if (!e.isIntersecting) return
+          const href = e.target.id === 'home' ? '/' : `/#${e.target.id}`
+          if (nav.some((item) => item.href === href)) setActive(href)
         }),
       { rootMargin: '-30% 0px -65% 0px' }
     )
@@ -34,68 +50,83 @@ const Navbar = ({ path }) => {
     active === href ? 'text-red-600' : 'text-neutral-700 hover:text-red-600'
 
   return (
-    <header className='sticky top-0 z-50 border-b border-neutral-200 bg-white'>
-      <div className='container-custom flex h-20 items-center justify-between gap-6'>
-        <a href='/' className='shrink-0'>
-          <img
-            src={logo}
-            alt='Ardi Energy Solutions, home'
-            width='659'
-            height='282'
-            className='h-14 w-auto sm:h-16'
-          />
-        </a>
-
-        <nav aria-label='Main' className='hidden items-center gap-7 lg:flex'>
-          {nav.map((item) => (
-            <a
-              key={item.href}
-              href={item.href}
-              aria-current={active === item.href ? 'true' : undefined}
-              className={`py-2 font-medium transition-colors duration-150 ${linkColor(item.href)}`}
-            >
-              {item.label}
-            </a>
-          ))}
-          <a href={company.mobile.href} className='btn btn-red px-5'>
-            Call us
-          </a>
-        </nav>
-
-        <button
-          type='button'
-          onClick={() => setOpen(!open)}
-          aria-expanded={open}
-          aria-controls='mobile-menu'
-          aria-label={open ? 'Close menu' : 'Open menu'}
-          className='-mr-2 grid h-12 w-12 place-items-center text-neutral-900 lg:hidden'
-        >
-          {open ? <HiXMark className='h-7 w-7' /> : <HiBars3 className='h-7 w-7' />}
-        </button>
-      </div>
-
-      <nav
-        id='mobile-menu'
-        aria-label='Mobile'
-        data-open={open}
-        className='menu absolute inset-x-0 top-full border-b border-neutral-200 bg-white shadow-lg lg:hidden'
+    <header className='pointer-events-none fixed inset-x-0 top-0 z-50 px-4 pt-4'>
+      <div
+        className={`header-bar pointer-events-auto relative mx-auto max-w-6xl bg-white shadow-lg ${
+          scrolled || open ? 'rounded-2xl' : 'rounded-[36px]'
+        }`}
       >
-        <div className='container-custom py-4'>
+        <div className='flex h-[72px] items-center justify-between pl-5 pr-3 sm:px-7'>
+          <a href='/' className='shrink-0'>
+            <img
+              src={logo}
+              alt='Ardi Energy Solutions, home'
+              width='659'
+              height='283'
+              className='h-14 w-auto'
+            />
+          </a>
+
+          <nav aria-label='Main' className='hidden items-center lg:flex'>
+            {nav.map((item, i) => (
+              <span key={item.href} className='flex items-center'>
+                {i > 0 && (
+                  <span aria-hidden='true' className='mx-3 h-4 w-px bg-neutral-300 xl:mx-4' />
+                )}
+                <a
+                  href={item.href}
+                  aria-current={active === item.href ? 'true' : undefined}
+                  className={`py-3 font-medium transition-colors duration-150 ${linkColor(item.href)}`}
+                >
+                  {item.label}
+                </a>
+              </span>
+            ))}
+            <span className='ml-6 flex gap-2'>
+              {quickLinks.map(({ href, label, icon: Icon, external }) => (
+                <a
+                  key={href}
+                  href={href}
+                  aria-label={label}
+                  {...(external && { target: '_blank', rel: 'noopener noreferrer' })}
+                  className='btn btn-soft h-11 min-h-0 w-11 p-0'
+                >
+                  <Icon className='h-4 w-4' />
+                </a>
+              ))}
+            </span>
+          </nav>
+
+          <button
+            type='button'
+            onClick={() => setOpen(!open)}
+            aria-expanded={open}
+            aria-controls='mobile-menu'
+            aria-label={open ? 'Close menu' : 'Open menu'}
+            className='grid h-12 w-12 place-items-center rounded-full text-neutral-900 lg:hidden'
+          >
+            {open ? <HiXMark className='h-7 w-7' /> : <HiBars3 className='h-7 w-7' />}
+          </button>
+        </div>
+
+        <nav
+          id='mobile-menu'
+          aria-label='Mobile'
+          data-open={open}
+          className='menu absolute inset-x-0 top-full mt-2 max-h-[calc(100svh-200px)] overflow-y-auto rounded-2xl bg-white px-5 py-3 shadow-lg lg:hidden'
+        >
           {nav.map((item) => (
             <a
               key={item.href}
               href={item.href}
               onClick={() => setOpen(false)}
-              className={`block py-3 text-lg font-medium ${linkColor(item.href)}`}
+              className={`block border-b border-neutral-200 py-3 text-lg font-medium last:border-0 ${linkColor(item.href)}`}
             >
               {item.label}
             </a>
           ))}
-          <a href={company.mobile.href} className='btn btn-red mt-3 w-full'>
-            Call {company.mobile.label}
-          </a>
-        </div>
-      </nav>
+        </nav>
+      </div>
     </header>
   )
 }

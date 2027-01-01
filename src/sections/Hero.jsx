@@ -7,15 +7,15 @@ import meterImage from '../assets/sliding2.jpg'
 const slides = [
   {
     image: pfcImage,
-    title: 'Reliable power for Ethiopian industry',
-    text: 'Ardi Energy Solutions builds, supplies and maintains MV and LV electrical systems from Addis Ababa.',
+    title: 'Electromechanical contractor in Addis Ababa',
+    text: 'We build MV and LV distribution lines and substations, supply the equipment and keep it running.',
     cta: { href: '#services', label: 'Our services' },
     bg: '#c21215',
   },
   {
     image: meterImage,
     title: 'Metering and power factor correction',
-    text: 'We supply and install the equipment that measures your power and helps you waste less of it.',
+    text: 'Meters, capacitors and controllers, supplied and installed for factories and commercial buildings.',
     cta: { href: '#specialized', label: 'Specialized services' },
     bg: '#a01417',
   },
@@ -58,14 +58,14 @@ const Hero = () => {
   }
 
   const control =
-    'btn h-12 w-12 border border-white/40 bg-black/20 p-0 text-white hover:border-white'
+    'btn h-12 w-12 border border-white/40 bg-neutral-900/60 p-0 lg:bg-neutral-900/20 text-white hover:border-white'
 
   return (
     <section
       id='home'
       aria-roledescription='carousel'
       aria-label='Highlights'
-      className='on-dark relative h-[calc(100svh-5rem)] max-h-[760px] min-h-[600px] overflow-hidden bg-neutral-900'
+      className='on-dark relative grid min-h-[100svh] overflow-hidden bg-neutral-900 lg:h-[100svh] lg:max-h-[900px] lg:min-h-[640px]'
       onMouseEnter={() => setHeld(true)}
       onMouseLeave={() => setHeld(false)}
       onFocus={() => setHeld(true)}
@@ -79,25 +79,25 @@ const Hero = () => {
           <div
             key={slide.title}
             data-active={i === current}
-            className='slide absolute inset-0'
+            className='slide relative flex flex-col [grid-area:1/1] lg:block'
             style={{ backgroundColor: slide.bg }}
           >
             {slide.image && (
-              <div className='absolute inset-x-0 bottom-0 h-[52%] lg:inset-y-0 lg:left-auto lg:h-full lg:w-[58%]'>
+              <div className='relative order-2 mt-6 min-h-[320px] flex-1 lg:absolute lg:bottom-0 lg:right-0 lg:top-20 lg:mt-0 lg:w-[58%]'>
                 <img
                   src={slide.image}
                   alt=''
                   fetchpriority={i === 0 ? 'high' : 'low'}
-                  className='h-full w-full object-cover object-[60%_20%]'
+                  className='absolute inset-0 h-full w-full object-cover object-[60%_20%]'
                 />
                 <div
-                  className='absolute inset-x-0 top-0 h-1/4 lg:inset-y-0 lg:left-0 lg:right-auto lg:hidden'
+                  className='absolute inset-x-0 top-0 h-1/5 lg:h-[12%]'
                   style={{
                     background: `linear-gradient(to bottom, ${slide.bg}, transparent)`,
                   }}
                 />
                 <div
-                  className='absolute inset-y-0 left-0 hidden w-1/4 lg:block'
+                  className='absolute inset-y-0 left-0 hidden w-[14%] lg:block'
                   style={{
                     background: `linear-gradient(to right, ${slide.bg}, transparent)`,
                   }}
@@ -105,11 +105,11 @@ const Hero = () => {
               </div>
             )}
             {slide.ev && (
-              <div className='absolute inset-x-0 bottom-28 flex justify-center lg:inset-y-0 lg:left-auto lg:right-0 lg:w-1/2 lg:items-center'>
-                <EvLogo light className='text-6xl xl:text-8xl' />
+              <div className='order-2 flex min-h-[320px] flex-1 items-center justify-center pb-28 lg:absolute lg:inset-y-0 lg:right-0 lg:w-1/2 lg:pb-0'>
+                <EvLogo light className='text-5xl min-[370px]:text-6xl xl:text-8xl' />
               </div>
             )}
-            <div className='container-custom relative flex h-full items-start pt-10 lg:items-center lg:pb-16 lg:pt-0'>
+            <div className='container-custom relative order-1 flex w-full items-start lg:h-full pt-[116px] lg:items-center lg:pb-10 lg:pt-24'>
               <div className='slide-copy lg:w-[46%]'>
                 <Title className='text-[2.1rem] leading-[1.1] tracking-tight text-white sm:text-5xl xl:text-6xl'>
                   {slide.title}
@@ -121,8 +121,8 @@ const Hero = () => {
                   <a href={slide.cta.href} className='btn btn-white'>
                     {slide.cta.label}
                   </a>
-                  <a href='#contact' className='btn btn-line-light'>
-                    Contact us
+                  <a href='#contact' data-quote={slide.ev ? 'EV charger installation' : undefined} className='btn btn-line-light'>
+                    Request a quote
                   </a>
                 </div>
               </div>
@@ -131,7 +131,7 @@ const Hero = () => {
         )
       })}
 
-      <div className='absolute inset-x-0 bottom-5 z-10'>
+      <div className='absolute inset-x-0 bottom-[calc(80px+env(safe-area-inset-bottom))] z-10 lg:bottom-6'>
         <div className='container-custom flex items-center gap-2'>
           <button type='button' className={control} onClick={() => go(-1)} aria-label='Previous slide'>
             <HiChevronLeft className='h-5 w-5' />

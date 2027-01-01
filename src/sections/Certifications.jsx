@@ -31,6 +31,7 @@ const letters = [
 
 const Certifications = () => {
   const [selected, setSelected] = useState(null)
+  const [all, setAll] = useState(false)
   const dialog = useRef(null)
 
   useEffect(() => {
@@ -45,28 +46,41 @@ const Certifications = () => {
           Letters from organizations we have worked for. Select one to read it.
         </p>
 
-        <ul className='mt-10 grid grid-cols-2 gap-x-5 gap-y-8 sm:grid-cols-3 lg:grid-cols-6'>
-          {letters.map((letter) => (
-            <li key={letter.id}>
+        <ul className='mt-10 grid grid-cols-3 gap-x-3 gap-y-6 sm:gap-x-5 sm:gap-y-8 lg:grid-cols-6'>
+          {letters.map((letter, i) => (
+            <li
+              key={letter.id}
+              className={!all && i >= 6 ? 'hidden sm:block' : undefined}
+            >
               <button
                 type='button'
                 onClick={() => setSelected(letter)}
                 className='group block w-full text-left'
               >
-                <img
-                  src={letterThumbs[letter.id]}
-                  alt=''
-                  loading='lazy'
-                  className='aspect-[3/4] w-full rounded-lg border border-neutral-300 object-cover object-top transition-colors duration-150 group-hover:border-red-600'
-                />
-                <span className='mt-3 block font-semibold leading-snug text-neutral-900'>
+                <span className='block overflow-hidden rounded-lg border border-neutral-300'>
+                  <img
+                    src={letterThumbs[letter.id]}
+                    alt=''
+                    loading='lazy'
+                    className='zoom aspect-[3/4] w-full object-cover object-top'
+                  />
+                </span>
+                <span className='mt-2 block text-sm font-medium leading-snug text-neutral-900 sm:text-base'>
                   {letter.name}
                 </span>
-                <span className='text-sm text-neutral-600'>{letter.type}</span>
               </button>
             </li>
           ))}
         </ul>
+        {!all && (
+          <button
+            type='button'
+            onClick={() => setAll(true)}
+            className='btn btn-line mt-6 w-full sm:hidden'
+          >
+            Show all {letters.length} letters
+          </button>
+        )}
       </div>
 
       <dialog

@@ -12,12 +12,12 @@ export const company = {
 }
 
 export const nav = [
+  { href: '/', label: 'Home' },
   { href: '/#about', label: 'About' },
   { href: '/#services', label: 'Services' },
   { href: '/ev-corner/', label: 'EV Corner' },
   { href: '/#products', label: 'Products' },
   { href: '/#projects', label: 'Projects' },
-  { href: '/#clients', label: 'Clients' },
   { href: '/#contact', label: 'Contact' },
 ]
 
@@ -70,12 +70,14 @@ export const evFaq = [
 export const services = [
   {
     title: 'EV Corner: vehicle charging',
+    quote: 'EV charger installation',
     text: 'Charging installations for electric vehicles, from the first load check to maintenance.',
     items: evServices.map((s) => s.title),
     link: { href: '/ev-corner/', label: 'See EV Corner' },
   },
   {
     title: 'Distribution line construction',
+    quote: 'Distribution line construction',
     text: 'MV and LV line construction, installation, testing and commissioning.',
     items: [
       'Overhead line construction',
@@ -88,6 +90,7 @@ export const services = [
   },
   {
     title: 'Substation works',
+    quote: 'Substation works',
     text: 'Substation construction, installation and maintenance.',
     items: [
       'Substation construction',
@@ -100,6 +103,7 @@ export const services = [
   },
   {
     title: 'Electrical design',
+    quote: 'Electrical design',
     text: 'System design for power distribution networks.',
     items: [
       'Power system design and analysis',
@@ -112,6 +116,7 @@ export const services = [
   },
   {
     title: 'Cable systems',
+    quote: 'Cable systems, joints and termination',
     text: 'Cable installation, jointing and routing.',
     items: [
       'Cable joint installation',
@@ -124,6 +129,7 @@ export const services = [
   },
   {
     title: 'Metering and instrumentation',
+    quote: 'Metering and instrumentation',
     text: 'Installation and calibration of electrical measurement equipment.',
     items: [
       'KWHM meter installation',
@@ -136,6 +142,7 @@ export const services = [
   },
   {
     title: 'Project consulting and management',
+    quote: 'Project consulting and management',
     text: 'Consulting and project management for electrical infrastructure.',
     items: [
       'Project planning and feasibility studies',
@@ -283,4 +290,21 @@ export const projects = [
       'Production line integration',
     ],
   },
+]
+
+// Choices in the quote form. Links with data-quote="<value>" preselect one.
+export const quoteServices = [
+  'EV charger installation',
+  'Power factor correction',
+  'Distribution panel boards',
+  'Distribution line construction',
+  'Substation works',
+  'Transformer oil treatment',
+  'SF6 gas refilling',
+  'Cable systems, joints and termination',
+  'Electrical design',
+  'Metering and instrumentation',
+  'Project consulting and management',
+  'Equipment and tools supply',
+  'Other',
 ]

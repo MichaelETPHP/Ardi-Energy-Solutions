@@ -3,17 +3,17 @@ import { company } from '../content'
 
 const About = () => (
   <section id='about' className='section'>
-    <div className='container-custom grid items-center gap-12 md:grid-cols-2 lg:gap-20'>
+    <div className='container-custom grid items-center gap-10 lg:grid-cols-2 lg:gap-20'>
       <img
         src={logo}
         alt='Ardi Energy Solutions logo'
         width='659'
         height='282'
-        className='w-full max-w-xl'
+        className='w-full max-w-md lg:max-w-xl'
       />
       <div>
         <h2 className='section-title'>
-          An electromechanical contractor and supplier in Addis Ababa
+          About Ardi Energy Solutions
         </h2>
         <p lang='am' className='mt-3 text-lg font-semibold text-red-600'>
           {company.nameAm}
@@ -29,7 +29,7 @@ const About = () => (
           Today the company builds MV and LV distribution systems, supplies
           electrical equipment, and installs EV charging through EV Corner.
         </p>
-        <a href='#team' className='text-link mt-6 inline-block py-2'>
+        <a href='#team' className='text-link mt-6 inline-block py-3'>
           Meet the team
         </a>
       </div>

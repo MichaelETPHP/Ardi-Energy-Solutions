@@ -1,4 +1,3 @@
-import { FaTelegramPlane } from 'react-icons/fa'
 import { company, nav } from '../content'
 
 const Footer = () => (
@@ -19,7 +18,7 @@ const Footer = () => (
           <a
             key={item.href}
             href={item.href}
-            className='py-1.5 transition-colors duration-150 hover:text-white'
+            className='py-2.5 transition-colors duration-150 hover:text-white'
           >
             {item.label}
           </a>
@@ -31,12 +30,13 @@ const Footer = () => (
         {[
           { href: company.phone.href, label: company.phone.label },
           { href: company.mobile.href, label: company.mobile.label },
+          { href: company.telegram, label: 'Telegram' },
           { href: `mailto:${company.email}`, label: company.email },
         ].map((item) => (
-          <p key={item.href}>
+          <p key={item.href} className='!mt-0'>
             <a
               href={item.href}
-              className='transition-colors duration-150 hover:text-white'
+              className='inline-block py-2.5 transition-colors duration-150 hover:text-white'
             >
               {item.label}
             </a>
@@ -44,19 +44,11 @@ const Footer = () => (
         ))}
       </address>
     </div>
-    <div className='container-custom border-t border-neutral-700 py-6 text-sm'>
+    <div className='container-custom'>
+      <p className='border-t border-neutral-700 py-6 text-sm'>
       © {new Date().getFullYear()} {company.name}. All rights reserved.
+      </p>
     </div>
-
-    <a
-      href={company.telegram}
-      target='_blank'
-      rel='noopener noreferrer'
-      aria-label='Chat with us on Telegram'
-      className='btn fixed bottom-4 right-4 z-40 h-14 w-14 rounded-full bg-[#1f7fb8] p-0 text-white shadow-lg'
-    >
-      <FaTelegramPlane className='h-7 w-7' />
-    </a>
   </footer>
 )
 

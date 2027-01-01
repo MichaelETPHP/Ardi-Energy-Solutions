@@ -19,6 +19,8 @@ router.post(
       .trim()
       .isLength({ min: 10 })
       .withMessage('Phone number must be at least 10 characters long'),
+    body('service').optional().isString().trim().isLength({ max: 100 }),
+    body('location').optional().isString().trim().isLength({ max: 200 }),
     body('message').optional().isString().trim().isLength({ max: 3000 }),
   ],
   async (req, res) => {
@@ -32,11 +34,18 @@ router.post(
         })
       }
 
-      const { fullName, email, phone, message } = req.body
+      const { fullName, email, phone, service, location, message } = req.body
 
       // Nothing else stores the enquiry, so a failed email is a failed request
       try {
-        await sendContactEmail({ fullName, email, phone, message })
+        await sendContactEmail({
+          fullName,
+          email,
+          phone,
+          service,
+          location,
+          message,
+        })
       } catch (emailError) {
         return res.status(502).json({
           success: false,

@@ -61,22 +61,22 @@ const Clients = () => {
   const [all, setAll] = useState(false)
 
   return (
-    <section id='clients' className='section bg-neutral-100'>
+    <section id='clients' className='pb-16 md:pb-24'>
       <div className='container-custom'>
         <h2 className='section-title'>Trusted clients</h2>
         <p className='section-lead'>
-          Industry, banks, real estate, public institutions and international
-          organizations have relied on our work.
+          Factories, banks, real estate companies, public institutions and
+          international organizations.
         </p>
 
-        <ul className='mt-10 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6'>
+        <ul className='mt-10 grid grid-cols-3 gap-x-4 gap-y-3 md:gap-x-10 lg:grid-cols-6'>
           {clients.map((client, i) => {
             const logo = clientLogos[client.id]
             return (
               <li
                 key={client.id}
                 hidden={!all && i >= FIRST}
-                className='h-28 rounded-lg bg-white p-4'
+                className='h-20 py-2 md:h-28 md:py-4'
               >
                 {logo ? (
                   <img
@@ -87,10 +87,10 @@ const Clients = () => {
                   />
                 ) : (
                   <div className='flex h-full flex-col items-center justify-center text-center'>
-                    <p className='font-bold leading-tight text-neutral-900'>
+                    <p className='text-sm font-semibold leading-tight text-neutral-900 md:text-base'>
                       {client.name}
                     </p>
-                    <p lang='am' className='mt-1 text-xs'>
+                    <p lang='am' className='mt-1 hidden text-xs md:block'>
                       {client.nameAm}
                     </p>
                   </div>
@@ -104,7 +104,7 @@ const Clients = () => {
           type='button'
           aria-expanded={all}
           onClick={() => setAll(!all)}
-          className='btn btn-line mt-8'
+          className='btn btn-line mt-8 w-full sm:w-auto'
         >
           {all ? 'Show fewer' : `Show all ${clients.length} clients`}
         </button>

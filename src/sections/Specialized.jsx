@@ -1,19 +1,23 @@
 import EvLogo from '../components/EvLogo'
-import pfcImage from '../assets/sliding1.jpg'
+import capacitor from '../assets/brand/capacitor.webp'
 import { pfcVideo } from '../media'
 
 const others = [
   {
+    title: 'Distribution panel boards',
+    text: 'Main and sub distribution boards: design, assembly, installation, testing and repair.',
+  },
+  {
     title: 'Transformer oil treatment',
-    text: 'Oil analysis, treatment and maintenance to keep transformers performing and lasting longer.',
+    text: 'Oil analysis, treatment and maintenance, so the transformer lasts longer.',
   },
   {
     title: 'SF6 gas refilling',
-    text: 'SF6 gas refilling and maintenance for high-voltage switchgear and equipment.',
+    text: 'Gas refilling and maintenance for high-voltage switchgear.',
   },
   {
-    title: 'Cable joint and termination',
-    text: 'Cable jointing and termination with precise installation and quality checks.',
+    title: 'Cable joints and termination',
+    text: 'Jointing and termination of power cables, checked before handover.',
   },
 ]
 
@@ -21,71 +25,67 @@ const Specialized = () => (
   <section id='specialized' className='on-dark section bg-neutral-900 text-neutral-300'>
     <div className='container-custom'>
       <h2 className='section-title text-white'>Specialized services</h2>
-      <p className='section-lead text-neutral-300'>
-        Focused work on the equipment that keeps a supply safe and efficient.
-      </p>
 
-      <div className='mt-12 grid gap-5 lg:grid-cols-3'>
-        <article className='flex flex-col overflow-hidden rounded-xl bg-[#c21215] text-white lg:col-span-2 lg:row-span-2'>
-          {pfcVideo ? (
+      <div className='mt-10 overflow-hidden rounded-2xl lg:grid lg:grid-cols-[1.5fr_1fr]'>
+        <article className='relative overflow-hidden bg-[#c21215] text-white'>
+          {pfcVideo && (
             <video
               src={pfcVideo}
-              poster={pfcImage}
               controls
               playsInline
-              preload='none'
+              preload='metadata'
               aria-label='Power factor correction TV spot'
-              className='aspect-video w-full bg-black'
-            />
-          ) : (
-            <img
-              src={pfcImage}
-              alt='Ardi Energy Solutions team member holding a power factor correction capacitor'
-              loading='lazy'
-              className='aspect-video w-full object-cover object-[50%_25%]'
+              className='aspect-video w-full bg-neutral-900'
             />
           )}
-          <div className='p-7 md:p-9'>
-            <h3 className='text-2xl text-white md:text-3xl'>
-              Power factor correction (PFC)
+          <div className={`relative z-10 p-6 md:p-10 ${pfcVideo ? '' : 'w-[64%] py-10 md:py-20'}`}>
+            <h3 className='text-2xl leading-tight text-white md:text-4xl'>
+              Power factor correction
             </h3>
-            <p className='mt-3 max-w-xl text-lg leading-relaxed text-white/90'>
-              Analysis, design and installation of power factor correction
-              systems that improve electrical efficiency.
+            <p className='mt-3 max-w-sm leading-relaxed text-white md:text-lg'>
+              Analysis, design and installation of capacitor systems that cut
+              reactive power.
             </p>
+            <a
+              href='#contact'
+              data-quote='Power factor correction'
+              className='btn btn-white mt-6'
+            >
+              Request a quote
+            </a>
           </div>
+          {!pfcVideo && (
+            <img
+              src={capacitor}
+              alt='Power factor correction capacitor supplied by Ardi'
+              loading='lazy'
+              className='absolute -right-6 top-0 h-full w-[46%] object-cover object-[45%_30%] md:right-0 md:w-[38%]'
+            />
+          )}
         </article>
 
-        <article className='flex flex-col rounded-xl bg-white p-7 text-neutral-700'>
+        <article className='flex flex-col justify-center bg-white p-6 py-10 text-neutral-700 md:p-10'>
           <h3>
-            <EvLogo className='text-3xl' />
+            <EvLogo className='text-4xl md:text-5xl' />
           </h3>
-          <p className='mt-4 leading-relaxed'>
-            EV charger installation, with the load assessment, panel work and
-            protection it needs.
+          <p className='mt-4 max-w-sm leading-relaxed md:text-lg'>
+            EV chargers installed with the load check, panel work and
+            protection they need.
           </p>
-          <a href='/ev-corner/' className='text-link mt-auto pt-5'>
+          <a href='/ev-corner/' className='text-link mt-4 self-start py-2.5'>
             Visit EV Corner
           </a>
         </article>
+      </div>
 
-        <article className='rounded-xl bg-neutral-800 p-7'>
-          <h3 className='text-2xl text-white'>Distribution panel boards</h3>
-          <p className='mt-3 leading-relaxed'>
-            Panel board works for buildings and industry:
-          </p>
-          <ul className='mt-3 space-y-1.5'>
-            <li>Main and sub distribution boards</li>
-            <li>Panel design and assembly</li>
-            <li>Installation and cable termination</li>
-            <li>Testing, upgrades and repair</li>
-          </ul>
-        </article>
-
+      <div className='mt-4 md:mt-10 md:grid md:grid-cols-2 md:gap-x-10 lg:grid-cols-4'>
         {others.map((item) => (
-          <article key={item.title} className='rounded-xl bg-neutral-800 p-7'>
+          <article
+            key={item.title}
+            className='border-b border-neutral-700 py-5 last:border-0 md:border-0'
+          >
             <h3 className='text-xl text-white'>{item.title}</h3>
-            <p className='mt-3 leading-relaxed'>{item.text}</p>
+            <p className='mt-2 leading-relaxed'>{item.text}</p>
           </article>
         ))}
       </div>

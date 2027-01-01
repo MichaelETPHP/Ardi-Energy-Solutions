@@ -5,7 +5,7 @@ import { evPosts } from '../media'
 const EvCornerPage = () => (
   <>
     <section className='on-dark bg-neutral-900 text-neutral-300'>
-      <div className='container-custom grid items-center gap-12 py-16 md:grid-cols-[1.2fr_1fr] md:py-28'>
+      <div className='container-custom grid items-center gap-12 pb-16 pt-32 md:grid-cols-[1.2fr_1fr] md:pb-28 md:pt-44'>
         <div>
           <h1 className='text-4xl leading-[1.1] tracking-tight text-white md:text-5xl lg:text-6xl'>
             EV charger installation in Addis Ababa
@@ -20,7 +20,7 @@ const EvCornerPage = () => (
               Call {company.mobile.label}
             </a>
             <a href='#contact' className='btn btn-line-light'>
-              Send a message
+              Request a quote
             </a>
           </div>
         </div>
@@ -35,7 +35,7 @@ const EvCornerPage = () => (
         <h2 className='section-title'>What EV Corner does</h2>
         <ul className='mt-10 grid gap-x-10 gap-y-10 sm:grid-cols-2 lg:grid-cols-3'>
           {evServices.map((service) => (
-            <li key={service.title} className='border-t-2 border-lime-600 pt-4'>
+            <li key={service.title} className='border-t border-neutral-300 pt-4'>
               <h3 className='text-xl'>{service.title}</h3>
               <p className='mt-2 leading-relaxed'>{service.text}</p>
             </li>
@@ -70,7 +70,7 @@ const EvCornerPage = () => (
         <dl className='space-y-8'>
           {evFaq.map(({ q, a }) => (
             <div key={q}>
-              <dt className='text-xl font-bold text-neutral-900'>{q}</dt>
+              <dt className='text-xl font-semibold text-neutral-900'>{q}</dt>
               <dd className='mt-2 max-w-2xl text-lg leading-relaxed'>{a}</dd>
             </div>
           ))}

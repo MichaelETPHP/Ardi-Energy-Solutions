@@ -7,36 +7,44 @@ const team = [
   { id: 'endalk', name: 'Endalk' },
 ]
 
+const pictured = team.filter((person) => teamPhotos[person.id])
+const named = team.filter((person) => !teamPhotos[person.id])
+
 const Team = () => (
-  <section id='team' className='section'>
+  <section id='team' className='section bg-neutral-100'>
     <div className='container-custom'>
       <h2 className='section-title'>Our team</h2>
-      <p className='section-lead'>The people behind Ardi Energy Solutions.</p>
 
-      <ul className='mt-10 grid grid-cols-2 gap-x-4 gap-y-8 sm:grid-cols-3 sm:gap-6'>
-        {team.map((person) => (
-          <li key={person.id}>
-            <div className='aspect-[4/5] overflow-hidden rounded-xl bg-neutral-200'>
-              {teamPhotos[person.id] ? (
-                <img
-                  src={teamPhotos[person.id]}
-                  alt={person.name}
-                  loading='lazy'
-                  className='h-full w-full object-cover object-top'
-                />
-              ) : (
-                <div
-                  aria-hidden='true'
-                  className='grid h-full place-items-center text-8xl font-bold text-neutral-400'
-                >
-                  {person.name[0]}
-                </div>
-              )}
+      <ul className='mt-8 grid grid-cols-2 gap-x-4 gap-y-8 md:mt-12 md:grid-cols-3 md:gap-x-8'>
+        {pictured.map((person) => (
+          <li key={person.id} className='group'>
+            <div className='aspect-[4/5] overflow-hidden rounded-2xl'>
+              <img
+                src={teamPhotos[person.id]}
+                alt={person.name}
+                loading='lazy'
+                className='zoom h-full w-full object-cover object-top'
+              />
             </div>
             <h3 className='mt-4 text-xl'>{person.name}</h3>
             {person.role && <p>{person.role}</p>}
           </li>
         ))}
+        {named.length > 0 && (
+          <li className='md:col-span-2'>
+            <ul>
+              {named.map((person) => (
+                <li
+                  key={person.id}
+                  className='border-t border-neutral-400 py-5 md:py-8'
+                >
+                  <h3 className='text-2xl md:text-4xl'>{person.name}</h3>
+                  {person.role && <p>{person.role}</p>}
+                </li>
+              ))}
+            </ul>
+          </li>
+        )}
       </ul>
     </div>
   </section>

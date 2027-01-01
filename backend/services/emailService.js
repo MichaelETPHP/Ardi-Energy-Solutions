@@ -34,13 +34,15 @@ const sendContactEmail = async (contactData) => {
     const fullName = escapeHtml(contactData.fullName)
     const email = escapeHtml(contactData.email)
     const phone = escapeHtml(contactData.phone)
+    const service = escapeHtml(contactData.service || 'Not given')
+    const location = escapeHtml(contactData.location || 'Not given')
     const message = escapeHtml(contactData.message || '')
 
     const mailOptions = {
       from: process.env.EMAIL_USER,
       to: process.env.EMAIL_TO || process.env.EMAIL_USER,
       replyTo: contactData.email,
-      subject: 'New Contact Form Submission - Ardi Energy Solutions',
+      subject: `Quote request: ${contactData.service || 'website'}`,
       html: `
         <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;">
           <h2 style="color: #dc2626; border-bottom: 2px solid #dc2626; padding-bottom: 10px;">
@@ -63,6 +65,16 @@ const sendContactEmail = async (contactData) => {
             <div style="margin-bottom: 15px;">
               <strong style="color: #374151;">Phone Number:</strong>
               <span style="color: #6b7280;">${phone}</span>
+            </div>
+
+            <div style="margin-bottom: 15px;">
+              <strong style="color: #374151;">Service:</strong>
+              <span style="color: #6b7280;">${service}</span>
+            </div>
+
+            <div style="margin-bottom: 15px;">
+              <strong style="color: #374151;">Site location:</strong>
+              <span style="color: #6b7280;">${location}</span>
             </div>
 
             <div style="margin-bottom: 15px;">

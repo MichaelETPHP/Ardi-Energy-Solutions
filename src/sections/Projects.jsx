@@ -5,35 +5,37 @@ const Projects = () => (
     <div className='container-custom'>
       <h2 className='section-title'>Completed projects</h2>
 
-      <div className='mt-10 grid gap-6 lg:grid-cols-2'>
+      <div className='mt-8 md:mt-12'>
         {projects.map((project) => (
           <article
             key={project.title}
-            className='flex flex-col rounded-xl bg-white p-7 md:p-9'
+            className='grid gap-6 border-t border-neutral-400 py-8 last:pb-0 md:py-12 lg:grid-cols-[1.2fr_1fr] lg:gap-20'
           >
-            <p className='font-semibold text-red-600'>{project.client}</p>
-            <h3 className='mt-2 text-2xl leading-snug'>{project.title}</h3>
-            <p className='mt-4 leading-relaxed'>{project.text}</p>
-            <ul className='mt-5 space-y-2'>
-              {project.highlights.map((item) => (
-                <li key={item} className='flex gap-3 font-medium text-neutral-900'>
-                  <span
-                    aria-hidden='true'
-                    className='mt-[0.6em] h-1.5 w-1.5 shrink-0 bg-red-600'
-                  />
-                  {item}
-                </li>
-              ))}
-            </ul>
-            <dl className='mt-auto grid grid-cols-3 gap-4 pt-8'>
+            <div>
+              <h3 className='text-2xl leading-tight md:text-3xl'>
+                {project.title}
+              </h3>
+              <p className='mt-3 max-w-xl leading-relaxed md:text-lg'>
+                {project.text}
+              </p>
+              <ul className='mt-4 list-disc space-y-1 pl-5 marker:text-red-600'>
+                {project.highlights.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
+            </div>
+            <dl className='grid grid-cols-2 gap-x-6 gap-y-5 self-start'>
               {[
+                ['Client', project.client],
+                ['Year', project.year],
                 ['Duration', project.duration],
                 ['Team', project.team],
-                ['Year', project.year],
               ].map(([label, value]) => (
-                <div key={label} className='border-t border-neutral-300 pt-3'>
+                <div key={label}>
                   <dt className='text-sm text-neutral-600'>{label}</dt>
-                  <dd className='font-semibold text-neutral-900'>{value}</dd>
+                  <dd className='text-lg font-semibold text-neutral-900 md:text-xl'>
+                    {value}
+                  </dd>
                 </div>
               ))}
             </dl>

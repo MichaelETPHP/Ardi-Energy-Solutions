@@ -14,9 +14,6 @@ const Services = () => {
             Design, construction, installation, testing and maintenance for
             power distribution systems.
           </p>
-          <a href='#contact' className='btn btn-red mt-7'>
-            Request a quote
-          </a>
         </div>
 
         <div className='border-t border-neutral-300'>
@@ -46,23 +43,26 @@ const Services = () => {
                     <p className='max-w-xl leading-relaxed'>{service.text}</p>
                     <ul className='grid gap-x-8 gap-y-2 py-5 sm:grid-cols-2'>
                       {service.items.map((item) => (
-                        <li key={item} className='flex gap-3'>
-                          <span
-                            aria-hidden='true'
-                            className='mt-[0.6em] h-1.5 w-1.5 shrink-0 bg-red-600'
-                          />
-                          {item}
-                        </li>
+                        <li key={item}>{item}</li>
                       ))}
                     </ul>
-                    {service.link && (
+                    <p className='mb-4 flex flex-wrap gap-x-6'>
                       <a
-                        href={service.link.href}
-                        className='text-link mb-5 inline-block py-1'
+                        href='#contact'
+                        data-quote={service.quote}
+                        className='text-link inline-block py-2.5'
                       >
-                        {service.link.label}
+                        Request a quote
                       </a>
-                    )}
+                      {service.link && (
+                        <a
+                          href={service.link.href}
+                          className='text-link inline-block py-2.5'
+                        >
+                          {service.link.label}
+                        </a>
+                      )}
+                    </p>
                   </div>
                 </div>
               </div>
