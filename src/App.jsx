@@ -1,6 +1,7 @@
 import { useEffect } from 'react'
 import Navbar from './components/Navbar'
 import ActionBar from './components/ActionBar'
+import Snow from './components/Snow'
 import Footer from './components/Footer'
 import Hero from './sections/Hero'
 import About from './sections/About'
@@ -13,6 +14,7 @@ import Clients from './sections/Clients'
 import Team from './sections/Team'
 import Contact from './sections/Contact'
 import EvCornerPage from './pages/EvCornerPage'
+import { holidayMode } from './content'
 import { isEvPage } from './seo'
 
 const App = ({ path }) => {
@@ -48,6 +50,7 @@ const App = ({ path }) => {
       </main>
       <Footer />
       <ActionBar />
+      {holidayMode && <Snow />}
     </>
   )
 }

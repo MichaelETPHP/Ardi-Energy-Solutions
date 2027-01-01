@@ -11,7 +11,7 @@ export const company = {
   hours: 'Monday to Friday, 8:00 AM to 6:00 PM',
 }
 
-// Santa hat on the header logo. Set to false after the holidays.
+// Santa hat on the header logo and falling snow. Set to false after the holidays.
 export const holidayMode = true
 
 // TODO: YouTube ID of Ardi's own power factor TV video, e.g. 'dQw4w9WgXcQ' from

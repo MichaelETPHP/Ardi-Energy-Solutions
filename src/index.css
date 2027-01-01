@@ -230,6 +230,38 @@
   transition: opacity 200ms ease, transform 200ms var(--ease-out), visibility 0s;
 }
 
+/* Snow: below the header and action bar, never catches clicks. Only transform
+   is animated, so phones can run it on the GPU. */
+.snow {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  overflow: hidden;
+  pointer-events: none;
+  contain: strict;
+}
+.snow span {
+  position: absolute;
+  top: -10px;
+  width: var(--flake-size);
+  height: var(--flake-size);
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 2px rgb(90 110 140 / 0.45);
+  opacity: 0.75;
+  animation: snow-fall linear infinite;
+}
+@keyframes snow-fall {
+  to {
+    transform: translate3d(var(--flake-drift), calc(100vh + 20px), 0);
+  }
+}
+@media (max-width: 767px) {
+  .snow span:nth-child(even) {
+    display: none;
+  }
+}
+
 dialog.lightbox[open] {
   animation: lightbox-in 200ms var(--ease-out);
 }
@@ -250,6 +282,9 @@ dialog.lightbox::backdrop {
   .header-bar,
   .ev-in {
     animation: none;
+  }
+  .snow {
+    display: none;
   }
   .action-bar {
     transition: none;
