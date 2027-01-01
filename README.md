@@ -148,7 +148,6 @@ Add a file with the exact name and rebuild. The site picks it up without code ch
 
 | File | Where it appears |
 | --- | --- |
-| `src/assets/ev-corner/logo.png` (or svg, webp, jpg) | Hero slide, EV Corner card and page |
 | `src/assets/ev-corner/posts/*.jpg` | "From EV Corner" gallery on `/ev-corner/` |
 | `src/assets/panel-boards/*.jpg` | Distribution panel board card |
 | `src/assets/video/power-factor.mp4` | Power factor correction card (or set `pfcYoutubeId` in `src/content.js`) |

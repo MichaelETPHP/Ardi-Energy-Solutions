@@ -1,21 +1,15 @@
-import { evLogo } from '../media'
+import logo from '../assets/ev-corner/logo.webp'
 
-// Shows the client's logo file when it exists, otherwise the name as text.
-const EvLogo = ({ className = '', light = false }) =>
-  evLogo ? (
-    <img
-      src={evLogo}
-      alt='EV Corner'
-      className={`h-[1.6em] w-auto rounded-lg bg-white p-2 ${className}`}
-    />
-  ) : (
-    <span
-      className={`inline-block font-extrabold leading-none tracking-tight ${className}`}
-    >
-      <span className={light ? 'text-lime-400' : 'text-lime-700'}>EV</span>{' '}
-      <span className={light ? 'text-white' : 'text-neutral-900'}>Corner</span>
-    </span>
-  )
+// Sized with a text class. The file has a white background, so keep it on white.
+const EvLogo = ({ className = '' }) => (
+  <img
+    src={logo}
+    alt='EV Corner'
+    width='900'
+    height='225'
+    className={`h-[1.8em] w-auto max-w-none ${className}`}
+  />
+)
 
 // The logo on a white plate, for use on top of photos. It slides in from the right.
 export const EvPlate = ({ className = '' }) => (

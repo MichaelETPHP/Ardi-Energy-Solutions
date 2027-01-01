@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { HiChevronLeft, HiChevronRight, HiPause, HiPlay } from 'react-icons/hi2'
 import { EvPlate } from '../components/EvLogo'
-import evImage from '../assets/ev-corner/charger.webp'
+import evImage from '../assets/ev-corner/banner.webp'
 import pfcImage from '../assets/sliding1.jpg'
 import meterImage from '../assets/sliding2.jpg'
 
@@ -107,22 +107,19 @@ const Hero = () => {
                   href='/ev-corner/'
                   className='absolute bottom-[calc(144px+env(safe-area-inset-bottom))] right-5 lg:bottom-auto lg:right-8 lg:top-[9%]'
                 >
-                  <EvPlate className='px-4 py-3 text-xl lg:px-5 lg:py-4 lg:text-3xl' />
+                  <EvPlate className='px-4 py-3 text-xl lg:px-5 lg:py-4 lg:text-2xl' />
                 </a>
               </div>
             )}
             {slide.ev && (
               <div className='order-2 flex min-h-[320px] flex-1 items-start justify-center px-5 pb-36 pt-8 sm:px-8 lg:absolute lg:inset-y-0 lg:right-0 lg:w-1/2 lg:items-center lg:pb-0 lg:pl-0 lg:pt-24'>
-                <div className='relative w-full max-w-[600px]'>
-                  <img
-                    src={evImage}
-                    alt='Electric car connected to a charging station'
-                    width='600'
-                    height='360'
-                    className='w-full rounded-2xl'
-                  />
-                  <EvPlate className='absolute -bottom-5 left-4 px-5 py-4 text-3xl lg:-bottom-8 lg:-left-6 lg:px-7 lg:py-5 lg:text-5xl' />
-                </div>
+                <img
+                  src={evImage}
+                  alt='EV Corner: battery health test, fault inspection, corrective maintenance and charging station installation'
+                  width='640'
+                  height='548'
+                  className='ev-in h-auto w-full max-w-[600px] rounded-2xl'
+                />
               </div>
             )}
             <div className='container-custom relative order-1 flex w-full items-start lg:h-full pt-[116px] lg:items-center lg:pb-10 lg:pt-24'>

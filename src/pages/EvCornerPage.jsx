@@ -1,5 +1,4 @@
-import { EvPlate } from '../components/EvLogo'
-import evImage from '../assets/ev-corner/charger.webp'
+import evImage from '../assets/ev-corner/banner.webp'
 import { company, evFaq, evServices } from '../content'
 import { evPosts } from '../media'
 
@@ -25,16 +24,13 @@ const EvCornerPage = () => (
             </a>
           </div>
         </div>
-        <div className='relative w-full max-w-[600px]'>
-          <img
-            src={evImage}
-            alt='Electric car connected to a charging station'
-            width='600'
-            height='360'
-            className='w-full rounded-2xl'
-          />
-          <EvPlate className='absolute -bottom-6 left-4 px-5 py-4 text-3xl lg:-left-6 lg:text-5xl' />
-        </div>
+        <img
+          src={evImage}
+          alt='EV Corner: battery health test, fault inspection, corrective maintenance and charging station installation'
+          width='640'
+          height='548'
+          className='ev-in h-auto w-full max-w-[600px] rounded-2xl'
+        />
       </div>
     </section>
 
