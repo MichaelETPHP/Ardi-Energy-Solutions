@@ -177,6 +177,20 @@
   transform: none;
 }
 
+/* EV Corner logo: slides in on load and each time its slide opens. */
+.ev-in {
+  animation: ev-in 700ms var(--ease-out) 350ms backwards;
+}
+.slide[data-active='false'] .ev-in {
+  animation: none;
+}
+@keyframes ev-in {
+  from {
+    opacity: 0;
+    transform: translateX(120px);
+  }
+}
+
 /* Product rows fold on phones and stand open from 768px. */
 /* Accordion: content stays in the page for search engines. */
 .fold {
@@ -233,7 +247,8 @@ dialog.lightbox::backdrop {
   html {
     scroll-behavior: auto;
   }
-  .header-bar {
+  .header-bar,
+  .ev-in {
     animation: none;
   }
   .action-bar {

@@ -2,7 +2,7 @@ import React from 'react'
 import { renderToString } from 'react-dom/server'
 import App from './App.jsx'
 
-export { headFor, jsonLdFor, pages } from './seo.js'
+export { defaultSite, headFor, jsonLdFor, pages } from './seo.js'
 
 export const render = (path) =>
   renderToString(

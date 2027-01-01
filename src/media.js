@@ -16,6 +16,13 @@ export const evPosts = Object.values(
     import: 'default',
   })
 )
+// src/assets/panel-boards/*.jpg
+export const panelPhotos = Object.values(
+  import.meta.glob('./assets/panel-boards/*.{png,webp,jpg,jpeg}', {
+    eager: true,
+    import: 'default',
+  })
+)
 // src/assets/video/power-factor.mp4
 export const pfcVideo = first(
   import.meta.glob('./assets/video/power-factor.{mp4,webm}', {

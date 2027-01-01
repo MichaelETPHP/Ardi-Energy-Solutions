@@ -1,11 +1,12 @@
-import EvLogo from '../components/EvLogo'
+import { EvPlate } from '../components/EvLogo'
+import evImage from '../assets/ev-corner/charger.webp'
 import { company, evFaq, evServices } from '../content'
 import { evPosts } from '../media'
 
 const EvCornerPage = () => (
   <>
     <section className='on-dark bg-neutral-900 text-neutral-300'>
-      <div className='container-custom grid items-center gap-12 pb-16 pt-32 md:grid-cols-[1.2fr_1fr] md:pb-28 md:pt-44'>
+      <div className='container-custom grid items-center gap-12 pb-16 pt-32 md:grid-cols-2 md:pb-28 md:pt-44'>
         <div>
           <h1 className='text-4xl leading-[1.1] tracking-tight text-white md:text-5xl lg:text-6xl'>
             EV charger installation in Addis Ababa
@@ -24,8 +25,15 @@ const EvCornerPage = () => (
             </a>
           </div>
         </div>
-        <div className='order-first md:order-none md:text-center'>
-          <EvLogo light className='text-5xl md:text-6xl lg:text-7xl' />
+        <div className='relative w-full max-w-[600px]'>
+          <img
+            src={evImage}
+            alt='Electric car connected to a charging station'
+            width='600'
+            height='360'
+            className='w-full rounded-2xl'
+          />
+          <EvPlate className='absolute -bottom-6 left-4 px-5 py-4 text-3xl lg:-left-6 lg:text-5xl' />
         </div>
       </div>
     </section>

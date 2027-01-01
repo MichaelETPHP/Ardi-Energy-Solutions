@@ -42,7 +42,6 @@ A modern, responsive website showcasing comprehensive electrical engineering ser
 ## 🛠️ Technology Stack
 
 - **React 18** with modern hooks and functional components
-- **Framer Motion** for smooth animations and transitions
 - **Tailwind CSS** for responsive styling and design system
 - **React Icons** for professional iconography
 - **Vite** for fast development and building
@@ -86,7 +85,7 @@ src/
 ├── components/          # Reusable UI components
 │   ├── Navbar.jsx      # Navigation component
 │   ├── Footer.jsx      # Footer component
-│   └── LoadingScreen.jsx
+│   └── EvLogo.jsx
 ├── sections/           # Main page sections
 │   ├── Hero.jsx       # Hero section
 │   ├── About.jsx      # About section
@@ -151,7 +150,8 @@ Add a file with the exact name and rebuild. The site picks it up without code ch
 | --- | --- |
 | `src/assets/ev-corner/logo.png` (or svg, webp, jpg) | Hero slide, EV Corner card and page |
 | `src/assets/ev-corner/posts/*.jpg` | "From EV Corner" gallery on `/ev-corner/` |
-| `src/assets/video/power-factor.mp4` | Power factor correction card |
+| `src/assets/panel-boards/*.jpg` | Distribution panel board card |
+| `src/assets/video/power-factor.mp4` | Power factor correction card (or set `pfcYoutubeId` in `src/content.js`) |
 | `src/assets/teams/abdu.jpg`, `endalk.jpg` | Our team |
 | `src/assets/clients/yiha.png`, `getu.png` | Trusted clients |
 
@@ -159,6 +159,6 @@ Text lives in `src/content.js`. Search titles and structured data live in `src/s
 
 ## Deployment
 
-1. Copy `.env.example` to `.env` and set `VITE_SITE_URL` and `VITE_API_URL`.
+1. Copy `.env.example` to `.env` and set `VITE_API_URL`. Set `VITE_SITE_URL` only when the site has its own domain; the default is the Vercel address in `src/seo.js`.
 2. Copy `backend/env.example` to `backend/.env` and set the email values and `CORS_ORIGIN`.
 3. Run `npm run build` and upload `dist/`.

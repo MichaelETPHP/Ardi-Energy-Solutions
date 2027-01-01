@@ -17,4 +17,11 @@ const EvLogo = ({ className = '', light = false }) =>
     </span>
   )
 
+// The logo on a white plate, for use on top of photos. It slides in from the right.
+export const EvPlate = ({ className = '' }) => (
+  <span className={`ev-in inline-block rounded-2xl bg-white shadow-lg ${className}`}>
+    <EvLogo />
+  </span>
+)
+
 export default EvLogo

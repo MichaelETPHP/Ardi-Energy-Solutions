@@ -56,14 +56,14 @@ const Navbar = ({ path }) => {
           scrolled || open ? 'rounded-2xl' : 'rounded-[36px]'
         }`}
       >
-        <div className='flex h-[72px] items-center justify-between pl-5 pr-3 sm:px-7'>
+        <div className='flex h-20 items-center justify-between pl-5 pr-3 sm:px-7'>
           <a href='/' className='shrink-0'>
             <img
               src={logo}
               alt='Ardi Energy Solutions, home'
               width='659'
               height='283'
-              className='h-14 w-auto'
+              className='h-[68px] w-auto'
             />
           </a>
 
@@ -113,7 +113,7 @@ const Navbar = ({ path }) => {
           id='mobile-menu'
           aria-label='Mobile'
           data-open={open}
-          className='menu absolute inset-x-0 top-full mt-2 max-h-[calc(100svh-200px)] overflow-y-auto rounded-2xl bg-white px-5 py-3 shadow-lg lg:hidden'
+          className='menu absolute inset-x-0 top-full mt-2 max-h-[calc(100svh-208px)] overflow-y-auto rounded-2xl bg-white px-5 py-3 shadow-lg lg:hidden'
         >
           {nav.map((item) => (
             <a

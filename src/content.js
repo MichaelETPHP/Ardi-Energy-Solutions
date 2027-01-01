@@ -11,6 +11,10 @@ export const company = {
   hours: 'Monday to Friday, 8:00 AM to 6:00 PM',
 }
 
+// TODO: YouTube ID of Ardi's own power factor TV video, e.g. 'dQw4w9WgXcQ' from
+// youtube.com/watch?v=dQw4w9WgXcQ. While empty the card says it is coming soon.
+export const pfcYoutubeId = ''
+
 export const nav = [
   { href: '/', label: 'Home' },
   { href: '/#about', label: 'About' },
