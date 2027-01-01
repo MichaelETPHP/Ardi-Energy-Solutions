@@ -2,7 +2,8 @@ import { useEffect, useState } from 'react'
 import { FaPhoneAlt, FaTelegramPlane } from 'react-icons/fa'
 import { HiBars3, HiXMark } from 'react-icons/hi2'
 import logo from '../assets/brand/ardi-logo.webp'
-import { company, nav } from '../content'
+import santaHat from '../assets/brand/santa-hat.png'
+import { company, holidayMode, nav } from '../content'
 import { isEvPage } from '../seo'
 
 const quickLinks = [
@@ -57,7 +58,7 @@ const Navbar = ({ path }) => {
         }`}
       >
         <div className='flex h-20 items-center justify-between pl-5 pr-3 sm:px-7'>
-          <a href='/' className='shrink-0'>
+          <a href='/' className='relative shrink-0'>
             <img
               src={logo}
               alt='Ardi Energy Solutions, home'
@@ -65,6 +66,15 @@ const Navbar = ({ path }) => {
               height='283'
               className='h-[68px] w-auto'
             />
+            {holidayMode && (
+              <img
+                src={santaHat}
+                alt=''
+                width='224'
+                height='198'
+                className='pointer-events-none absolute left-[4%] top-[-20%] h-auto w-[25%] max-w-none select-none'
+              />
+            )}
           </a>
 
           <nav aria-label='Main' className='hidden items-center lg:flex'>
